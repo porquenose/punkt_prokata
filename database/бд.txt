@@ -1,0 +1,364 @@
+## Table `items`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `name` | `varchar` |  |
+| `category` | `varchar` |  |
+| `inventory_number` | `varchar` |  Unique |
+| `characteristics` | `text` |  Nullable |
+| `cost` | `numeric` |  Nullable |
+| `condition` | `varchar` |  Nullable |
+| `status` | `varchar` |  Nullable |
+| `registration_date` | `timestamptz` |  Nullable |
+| `storage_note` | `varchar` |  Nullable |
+| `photo_url` | `text` |  Nullable |
+
+## Table `recipients`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `full_name` | `varchar` |  |
+| `birth_date` | `date` |  Nullable |
+| `passport_series` | `varchar` |  Nullable |
+| `passport_number` | `varchar` |  Nullable |
+| `passport_issued_by` | `text` |  Nullable |
+| `registration_address` | `text` |  Nullable |
+| `residence_address` | `text` |  Nullable |
+| `phone` | `varchar` |  Nullable |
+| `email` | `varchar` |  Nullable |
+| `family_category` | `varchar` |  Nullable |
+| `user_id` | `int8` |  Nullable Unique |
+
+## Table `children`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `recipient_id` | `int4` |  |
+| `full_name` | `varchar` |  |
+| `birth_date` | `date` |  |
+
+## Table `applications`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `app_number` | `varchar` |  Nullable Unique |
+| `created_at` | `date` |  Nullable |
+| `recipient_id` | `int4` |  |
+| `item_id` | `int4` |  |
+| `is_representative` | `bool` |  Nullable |
+| `rep_type` | `varchar` |  Nullable |
+| `rep_full_name` | `varchar` |  Nullable |
+| `rep_passport` | `varchar` |  Nullable |
+| `rep_phone` | `varchar` |  Nullable |
+| `has_optional_docs` | `bool` |  Nullable |
+| `deadline_date` | `date` |  Nullable |
+| `delivery_method` | `varchar` |  Nullable |
+| `status` | `varchar` |  Nullable |
+| `rejection_reason` | `text` |  Nullable |
+| `decision_number` | `varchar` |  Nullable |
+| `decision_date` | `date` |  Nullable |
+| `child_full_name` | `text` |  Nullable |
+| `child_birth_date` | `date` |  Nullable |
+| `right_confirmed` | `bool` |  Nullable |
+| `personal_data_consent` | `bool` |  Nullable |
+
+## Table `application_documents`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `application_id` | `int4` |  |
+| `doc_group` | `varchar` |  |
+| `doc_title` | `varchar` |  |
+| `verification_status` | `varchar` |  Nullable |
+| `comment` | `text` |  Nullable |
+| `file_url` | `text` |  Nullable |
+| `file_name` | `text` |  Nullable |
+
+## Table `contracts`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `contract_number` | `varchar` |  Unique |
+| `conclusion_date` | `date` |  |
+| `application_id` | `int4` |  Nullable |
+| `recipient_id` | `int4` |  Nullable |
+| `item_id` | `int4` |  Nullable |
+| `start_date` | `date` |  |
+| `end_date` | `date` |  |
+| `status` | `varchar` |  Nullable |
+| `extended_to` | `date` |  Nullable |
+| `amendment_number` | `varchar` |  Nullable |
+| `responsible_person` | `varchar` |  Nullable |
+
+## Table `issuances`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `contract_id` | `int4` |  |
+| `act_number` | `varchar` |  Nullable |
+| `issue_date` | `date` |  |
+| `condition_on_issue` | `varchar` |  Nullable |
+| `return_due_date` | `date` |  |
+| `safety_instructed` | `bool` |  Nullable |
+| `notes` | `text` |  Nullable |
+| `responsible_person` | `varchar` |  Nullable |
+
+## Table `returns`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `contract_id` | `int4` |  |
+| `act_number` | `varchar` |  Nullable |
+| `return_date` | `date` |  |
+| `condition_on_return` | `varchar` |  Nullable |
+| `damages_description` | `text` |  Nullable |
+| `needs_repair` | `bool` |  Nullable |
+| `responsible_person` | `varchar` |  Nullable |
+
+## Table `write_offs`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `item_id` | `int4` |  |
+| `reason` | `text` |  |
+| `write_off_date` | `date` |  |
+| `act_number` | `varchar` |  |
+| `responsible_person` | `varchar` |  |
+
+## Table `notifications`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary |
+| `recipient_id` | `int4` |  Nullable |
+| `application_id` | `int4` |  Nullable |
+| `message` | `text` |  |
+| `created_at` | `timestamp` |  Nullable |
+| `is_read` | `bool` |  Nullable |
+
+## Table `users`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int8` | Primary Identity |
+| `login` | `text` |  Unique |
+| `password_hash` | `text` |  |
+| `role` | `text` |  |
+| `created_at` | `timestamptz` |  Nullable |
+
+## Table `documents_catalog`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary Identity |
+| `title` | `varchar` |  Unique |
+| `category` | `varchar` |  Nullable |
+| `family_category` | `varchar` |  Nullable |
+| `requires_representative` | `bool` |  Nullable |
+| `is_active` | `bool` |  Nullable |
+| `created_at` | `timestamptz` |  Nullable |
+
+## Table `family_categories`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary Identity |
+| `code` | `varchar` |  Unique |
+| `title` | `varchar` |  |
+| `description` | `text` |  Nullable |
+| `is_active` | `bool` |  Nullable |
+
+## Table `recipient_categories`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `recipient_id` | `int4` | Primary |
+| `category_id` | `int4` | Primary |
+| `confirmed_at` | `timestamptz` |  Nullable |
+
+## Table `application_categories`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `application_id` | `int4` | Primary |
+| `category_id` | `int4` | Primary |
+
+## Table `staff`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary Identity |
+| `user_id` | `int8` |  Unique |
+| `full_name` | `varchar` |  |
+| `position` | `varchar` |  Nullable |
+| `created_at` | `timestamptz` |  Nullable |
+
+## Table `decisions`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int4` | Primary Identity |
+| `application_id` | `int4` |  |
+| `decision_number` | `varchar` |  Unique |
+| `decision_date` | `date` |  |
+| `decision_type` | `varchar` |  |
+| `rejection_reason` | `text` |  Nullable |
+| `signed_by` | `varchar` |  Nullable |
+| `document_url` | `text` |  Nullable |
+| `created_at` | `timestamptz` |  Nullable |
+
+## Table `application_status_history`
+
+### Columns
+
+| Name | Type | Constraints |
+|------|------|-------------|
+| `id` | `int8` | Primary Identity |
+| `application_id` | `int4` |  |
+| `old_status` | `varchar` |  Nullable |
+| `new_status` | `varchar` |  |
+| `changed_by` | `int8` |  Nullable |
+| `changed_at` | `timestamptz` |  Nullable |
+| `comment` | `text` |  Nullable |
+
+## RLS Policies
+
+### `application_documents`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `public_delete_application_documents` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_insert_application_documents` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `public_select_application_documents` | SELECT | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_update_application_documents` | UPDATE | anon, authenticated | PERMISSIVE | `true` | `true` |
+
+### `recipients`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `public_delete_recipients` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_insert_recipients` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `public_select_recipients` | SELECT | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_update_recipients` | UPDATE | anon, authenticated | PERMISSIVE | `true` | `true` |
+
+### `applications`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `public_delete_applications` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_insert_applications` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `public_select_applications` | SELECT | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_update_applications` | UPDATE | anon, authenticated | PERMISSIVE | `true` | `true` |
+
+### `children`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `public_delete_children` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_insert_children` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `public_select_children` | SELECT | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_update_children` | UPDATE | anon, authenticated | PERMISSIVE | `true` | `true` |
+
+### `write_offs`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `public_delete_write_offs` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_insert_write_offs` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `public_select_write_offs` | SELECT | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_update_write_offs` | UPDATE | anon, authenticated | PERMISSIVE | `true` | `true` |
+
+### `notifications`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `public_delete_notifications` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_insert_notifications` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `public_select_notifications` | SELECT | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_update_notifications` | UPDATE | anon, authenticated | PERMISSIVE | `true` | `true` |
+
+### `items`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `public_delete_items` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_insert_items` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `public_select_items` | SELECT | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_update_items` | UPDATE | anon, authenticated | PERMISSIVE | `true` | `true` |
+
+### `contracts`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `public_delete_contracts` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_insert_contracts` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `public_select_contracts` | SELECT | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_update_contracts` | UPDATE | anon, authenticated | PERMISSIVE | `true` | `true` |
+
+### `issuances`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `public_delete_issuances` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_insert_issuances` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `public_select_issuances` | SELECT | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_update_issuances` | UPDATE | anon, authenticated | PERMISSIVE | `true` | `true` |
+
+### `returns`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `public_delete_returns` | DELETE | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_insert_returns` | INSERT | anon, authenticated | PERMISSIVE | — | `true` |
+| `public_select_returns` | SELECT | anon, authenticated | PERMISSIVE | `true` | — |
+| `public_update_returns` | UPDATE | anon, authenticated | PERMISSIVE | `true` | `true` |
+
+### `users`
+
+| Policy | Command | Roles | Action | USING | WITH CHECK |
+|--------|---------|-------|--------|-------|------------|
+| `allow_all_users` | ALL | public | PERMISSIVE | `true` | `true` |
+

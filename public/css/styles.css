@@ -1,0 +1,137 @@
+/* Государственный портал: светлый фон, сине-голубая гамма */
+:root {
+  --dark: #0d3a5c;
+  --accent: #1a6bab;
+  --accent-light: #2380c2;
+  --blue: #1d4ed8;
+  --sky: #0284c7;
+  --bg: #f5f7f9;
+  --text: #1a2332;
+  --muted: #5b6b7c;
+  --border: #d6dee6;
+  --ok: #15803d;
+  --warn: #b45309;
+  --err: #b91c1c;
+  --radius: 6px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+h1, h2, h3 { line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: 26px; } h2 { font-size: 20px; } h3 { font-size: 16px; }
+
+/* Шапка */
+.site-header { background: #fff; }
+.header-top { background: var(--dark); color: #fff; }
+.header-top-inner, .header-bottom-inner, .container, .footer-cols {
+  max-width: 1200px; margin: 0 auto; padding: 0 16px;
+}
+.header-top-inner { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; padding-bottom: 10px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-emblem {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; color: var(--dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.brand-names { display: flex; flex-direction: column; }
+.brand-full { font-size: 14px; font-weight: 600; }
+.brand-sub { font-size: 12px; color: #c3cdd6; }
+.auth-box { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+
+.header-bottom { border-bottom: 2px solid var(--blue); background: #fff; }
+.header-bottom-inner { display: flex; align-items: center; gap: 18px; padding-top: 8px; padding-bottom: 8px; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tabs button {
+  border: none; background: transparent; padding: 8px 14px;
+  font-size: 14px; color: var(--text); cursor: pointer; border-radius: var(--radius);
+}
+.tabs button:hover { background: #eaf1f7; }
+.tabs button.active { background: var(--accent); color: #fff; }
+.page-title { font-weight: 600; color: var(--muted); margin-left: auto; }
+.accent-bar { height: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); }
+
+/* Контент */
+.container { padding: 24px 16px 48px; min-height: 60vh; }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 20px; }
+.muted { color: var(--muted); font-size: 13px; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.card .badge { align-self: flex-start; }
+.badge { font-size: 12px; padding: 2px 10px; border-radius: 999px; background: #e2e8f0; color: var(--text); }
+.badge.ok { background: #dcf3e3; color: var(--ok); }
+.badge.warn { background: #fdeeda; color: var(--warn); }
+.badge.err { background: #fde2e2; color: var(--err); }
+.badge.info { background: #e0ecfb; color: var(--blue); }
+
+/* Таблицы */
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+th, td { padding: 9px 12px; border: 1px solid var(--border); text-align: left; }
+th { background: #edf3f8; font-weight: 600; }
+tr:hover td { background: #f6faff; }
+.table-wrap { overflow-x: auto; }
+
+/* Формы */
+label { display: block; font-size: 13px; margin: 10px 0 4px; color: var(--muted); }
+input, select, textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: var(--radius); font-size: 14px; font-family: inherit; background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-light); border-color: var(--accent); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.checkbox-line { display: flex; align-items: center; gap: 8px; margin: 10px 0; font-size: 14px; color: var(--text); }
+.checkbox-line input { width: auto; }
+
+/* Кнопки */
+.btn {
+  display: inline-block; padding: 8px 16px; border: none; border-radius: var(--radius);
+  background: var(--blue); color: #fff; font-size: 14px; cursor: pointer; text-decoration: none;
+}
+.btn:hover { background: #1a3fb0; }
+.btn.secondary { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
+.btn.secondary:hover { background: #eef3ff; }
+.btn.danger { background: var(--err); }
+.btn.small { padding: 4px 10px; font-size: 13px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+/* Модальные окна */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(13, 58, 92, .45);
+  display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; z-index: 50; overflow-y: auto;
+}
+.modal {
+  background: #fff; border-radius: 8px; max-width: 640px; width: 100%;
+  padding: 24px; box-shadow: 0 12px 40px rgba(13, 58, 92, .25);
+}
+.modal h2 { margin-top: 0; }
+
+/* Шкала статусов */
+.status-scale { display: flex; gap: 4px; margin: 10px 0; flex-wrap: wrap; }
+.status-step { flex: 1; min-width: 90px; text-align: center; font-size: 12px; padding: 6px 4px; background: #e2e8f0; border-radius: 4px; color: var(--muted); }
+.status-step.done { background: var(--accent); color: #fff; }
+.status-step.rejected { background: var(--err); color: #fff; }
+
+/* Футер */
+.site-footer { background: var(--dark); color: #c3cdd6; margin-top: auto; }
+.footer-cols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; padding-top: 28px; padding-bottom: 16px; font-size: 13px; }
+.footer-cols h4 { color: #fff; margin: 0 0 8px; font-size: 14px; }
+.footer-cols p { margin: 4px 0; }
+.footer-copy { text-align: center; padding: 12px; border-top: 1px solid rgba(255,255,255,.15); font-size: 12px; }
+.site-footer a { color: #dcebf7; }
+
+/* Уведомления */
+.notice { padding: 10px 14px; border-radius: var(--radius); margin: 10px 0; font-size: 14px; }
+.notice.ok { background: #dcf3e3; color: var(--ok); }
+.notice.err { background: #fde2e2; color: var(--err); }
+
+@media (max-width: 760px) {
+  .form-row { grid-template-columns: 1fr; }
+  .footer-cols { grid-template-columns: 1fr; }
+  .header-top-inner { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
